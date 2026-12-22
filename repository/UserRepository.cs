@@ -74,6 +74,8 @@ namespace repository
             }
             if (textToReplace != string.Empty)
             {
+                //fix: Set the id of the updated user, so the id is not lost when it is saved
+                userToUpdate.Id = id;
                 string text = System.IO.File.ReadAllText(filePath);
                 text = text.Replace(textToReplace,
 

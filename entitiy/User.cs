@@ -2,6 +2,7 @@
 
 namespace entitiy
 {
+    //Where is the DTO of User (for example UserDto)? The assignment asks each entity to have its own DTO, in a DTO project or folder
     public class User
     {
         [EmailAddress]
