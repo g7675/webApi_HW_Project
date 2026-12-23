@@ -32,6 +32,7 @@ namespace service
         public User Login(LoginUser loginUser)
         {
             User user = repository.GetUserByName(loginUser.UserName);
+            //What happens here when no user has this username? user is null
             if (user.Password == loginUser.Password)
             {
                 return user;

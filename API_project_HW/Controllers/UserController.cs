@@ -15,6 +15,7 @@ namespace API_project_HW.Controllers
     {
         IUserService userService;
 
+        //The assignment asks to use AutoMapper for the mapping between entities and DTOs: receive IMapper in the constructor and call it here
         public UserController(IUserService userService)
         {
             this.userService = userService;
@@ -38,6 +39,7 @@ namespace API_project_HW.Controllers
 
         // POST api/<UsersController>
         [HttpPost]
+        //The assignment asks controller actions to use DTOs (for example UserDto), not the entity User
         public IActionResult Post([FromBody] User user)
         {
             User added = userService.AddUser(user);
@@ -53,6 +55,7 @@ namespace API_project_HW.Controllers
         }
 
         [HttpPost ("Login")]
+        //The assignment asks controller actions to use DTOs (for example LoginUserDto), not the entity LoginUser
         public IActionResult Post([FromBody] LoginUser loginUser)
         {
             User user = userService.Login(loginUser);
